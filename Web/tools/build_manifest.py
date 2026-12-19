@@ -81,6 +81,7 @@ MOVE_BEFORE: list[tuple[str, str]] = [
     ("IMG_2722", "IMG_2725"),  # the Taipei layover stays before Manila
     ("DSCF8021", "DSCF7950"),  # the macaque clips, with the macaque photos at the river entrance
     ("PC000372", "DSCF7950"),
+    ("DSCF7463", "DSCF7481"),  # the last sunset frame, just before dinner
 ]
 
 # Related portraits that share the screen (first stem, second stem).
@@ -144,8 +145,11 @@ FLYERS: dict[str, str] = {}
 MOTION_OVERRIDE: dict[str, dict] = {stem: {"mode": "hold"} for stem in ("DSCF8213", "DSCF8217", "DSCF8232", "DSCF8235")}
 HOLD: dict[str, float] = {
     "DSCF8209": 4.0,   # basketball caption: readable, then on with the action
+    "DSCF7464": 4.0,   # sunset: was 3.0 inside its run, plus the requested second
 }
-EXTRA: dict[str, float] = {}
+# Owner's extra seconds on top of the computed time (captioned or not).
+EXTRA: dict[str, float] = {stem: 1.0 for stem in (  # the El Nido sunset, a beat longer
+    "DSCF7395", "DSCF7398", "DSCF7404", "DSCF7407", "DSCF7427", "DSCF7454", "DSCF7464", "DSCF7466")}
 READ_TIME = 2.0  # added to every captioned or name-tagged photo without its own HOLD
 
 # Runs of the same subject move faster: a photo shot within RUN_GAP seconds of
@@ -266,7 +270,7 @@ MUSIC: list[dict] = [
      "artist": "Benedetta Caretta & Marc André", "at": "DSCF7395", "name": "09-once-upon-a-time-in-the-west"},
     # Dinner and island hopping on Bacuit Bay: Malèna from the medley (12:41).
     {"id": "xWIjxNdyiTI", "clip": (760.5, 958), "fadeIn": 1, "title": "Malèna", "artist": "HAUSER & Benedetta Caretta",
-     "at": "DSCF7481", "name": "10-malena"},
+     "at": "IMG_7615", "name": "10-malena"},
     # El Nido's streets, markets and kids: La Califfa from the medley (the voice at 6:36).
     {"id": "xWIjxNdyiTI", "clip": (394, 544), "fadeIn": 1, "title": "La Califfa", "artist": "HAUSER & Benedetta Caretta",
      "at": "DSCF7571", "name": "11-la-califfa"},
@@ -428,6 +432,8 @@ def main() -> None:
             if slide["caption"] and len(slide["caption"]) > 45:
                 slide["duration"] = max(slide["duration"], 5.0)  # time to read a long caption
             slide["duration"] = HOLD.get(stem, slide["duration"])  # an owner-set hold is exact
+            if stem not in HOLD and not slide["caption"]:
+                slide["duration"] = round(slide["duration"] + EXTRA.get(stem, 0), 2)
             if stem in FLYERS:
                 slide["flyer"] = FLYERS[stem]
         elif slide["kind"] == "pair" and "stamp" in slide:
