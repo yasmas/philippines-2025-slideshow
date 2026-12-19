@@ -166,7 +166,9 @@ SPOKEN: dict[str, tuple[str, str, float]] = {}
 
 # Video edits: stem -> (start trim seconds, end trim seconds). Long clips are
 # capped (from the end) until the owner's review sets real trims.
-VIDEO_TRIM: dict[str, tuple[float, float]] = {}
+VIDEO_TRIM: dict[str, tuple[float, float]] = {
+    "PC000353": (0, 0),   # the whole landing over Lio Beach, uncut
+}
 VIDEO_CAP, VIDEO_CAP_RATED = 12.0, 15.0
 # Clips heard over quieter music instead of silence: stem -> music level (0-1).
 VIDEO_MUSIC_LEVEL: dict[str, float] = {
