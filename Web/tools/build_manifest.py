@@ -186,6 +186,7 @@ TALK_FORCE: set[str] = {"PC000303"}   # owner overrides, either way (PC000303: l
 # Clip sound level under the music (default 0.3); 0 mutes the clip and the
 # music plays on at full volume. For clips whose sound is just wind roar.
 VIDEO_CLIP_VOLUME: dict[str, float] = {
+    "DSCF7444": 0,   # El Nido sunset: muted, the music (Once Upon a Time in the West) carries it
     "DSCF6730": 0,     # Boracay beach, wind noise throughout
     "DSCF6608": 0.1,   # bangka ride, wind roar
     "IMG_2828": 0.1,   # bangka ride, wind roar
