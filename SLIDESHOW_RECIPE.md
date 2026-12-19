@@ -48,7 +48,7 @@ After the first build, as a separate step: give me a **video review table**, one
 - **Motion on every still:** move slowly toward faces in people photos, pan across panoramas, and zoom on everything else. Keep the whole image visible throughout. Motion pauses with the show and respects reduced-motion settings.
   - **Visible but slow:** about 3–10% zoom over a slide and pans of about ±1.5% (Philippines: `MOTION_STRENGTH = 1.75` on the Nepal motion plan). Nepal's original strength was too subtle to notice; double it was too fast.
   - **Action series** (several fast shots of one moment, like a basketball game) get **no motion** at all: they read like a flip-book.
-- **Chapter bar:** a trip with several places (roughly 4 or more chapters) gets a **chapter navigation bar at the top** of the player: one button per chapter (plus the route map), the current chapter highlighted as the show plays, and a click jumps there (starting the right music). It is the default for feature-length shows; a small trip with one or two places doesn't need it. It hides in fullscreen with the other controls.
+- **Chapter bar:** any trip with **2 or more places** gets a **chapter navigation bar at the top** of the player: one button per chapter (plus the route map), the current chapter highlighted as the show plays, and a click jumps there (starting the right music). Only a single-place show goes without it. It hides in fullscreen with the other controls.
 - **Album:** besides the show, build a thumbnail album: a chapter list beside a grid, a large-photo viewer, and "Play show from here".
 - **Credits slide** before the closing card, with the people from question 2.
 
