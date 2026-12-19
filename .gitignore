@@ -1,0 +1,9 @@
+.DS_Store
+**/.DS_Store
+__pycache__/
+*.pyc
+.venv/
+# Local masters made from the removable drive; never committed.
+Source/
+Web/tools/asset_stamps.json
+Source/music/*.npy
