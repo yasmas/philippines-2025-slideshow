@@ -24,7 +24,7 @@ from PIL import Image
 
 from timeline import file_stem
 
-ORIGINALS = Path.home() / "Downloads/2026-01 Philippines"
+ORIGINALS = Path("/Volumes/Photos2/Finalized/Travel/2025-12 Philippines")
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "Source"
 MASTER_EDGE = 3840
