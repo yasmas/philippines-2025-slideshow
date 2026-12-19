@@ -117,6 +117,7 @@ CAPTIONS = {
     "PC000353": "Planes land right over Lio Beach ✈️",
     "IMG_3560": "The road south through Palawan",
     "DSCF7947": "Long-tailed macaques guard the river's entrance",
+    "WA_party": "Ronit and Yossi Anniversary 27 years",
     "IMG_7355": "Lighting the Hanukkah candles at the Chabad House, Boracay 🕎",
     "IMG_7359": "Hanukkah at the Chabad House, Boracay",
     "IMG_8062": "Back in Manila — Happy New Year 2026 🎆",
