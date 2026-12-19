@@ -247,7 +247,7 @@ MUSIC: list[dict] = [
     {"id": "ekr2nIex040", "clip": (5.5, 72), "title": "APT.", "artist": "ROSÉ & Bruno Mars",
      "at": "DSCF6336", "name": "02-apt"},
     # Boracay: the ferry, the bangka and island hopping; from the beat at 0:12.
-    {"id": "eVli-tstM5E", "clip": (12, 134), "title": "Espresso", "artist": "Sabrina Carpenter",
+    {"id": "eVli-tstM5E", "clip": (12, 145), "title": "Espresso", "artist": "Sabrina Carpenter",
      "at": "IMG_2780", "name": "03-espresso"},
     # Boracay from the green coast before sunset: the paraw sails, the night and
     # the last morning. From the first verse (the intro skipped).
