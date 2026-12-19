@@ -117,6 +117,9 @@ CAPTIONS = {
     "PC000353": "Planes land right over Lio Beach ✈️",
     "IMG_3560": "The road south through Palawan",
     "DSCF7947": "Long-tailed macaques guard the river's entrance",
+    # Placed by GPS: the beach stop 6.7 km east of the Big Lagoon, the kayaks at 11.1548 N, 119.3214 E.
+    "DSCF7549": "Seven Commandos Beach, Bacuit Bay",
+    "IMG_7768": "Kayaking the Big Lagoon, Miniloc Island",
     "WA_party": "Ronit and Yossi Anniversary 27 years",
     "IMG_7355": "Lighting the Hanukkah candles at the Chabad House, Boracay 🕎",
     "IMG_7359": "Hanukkah at the Chabad House, Boracay",
