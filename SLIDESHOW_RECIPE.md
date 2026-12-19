@@ -55,6 +55,7 @@ After the first build, as a separate step: give me a **video review table**, one
 
 - **Base:** **2.8 s for 2★, 3.2 s for 3★, 4 s for 4★**, 5.5 s for 5★ and for slides that open a chapter, 6 s or more for panoramas.
 - **Quick series:** photos of the same subject shot moments apart get **1.8 s** each.
+- **Exception in this show (Philippines):** the show is very long (~24 min), so it deliberately keeps quicker times: **2.8 s for 2★, 3.0 s for 3★, 4.5 s for 4★** heroes, 1.8 s for quick series. Don't switch it to the defaults above.
 - **If the show gets very long,** shrink these base times rather than dropping photos, and ask me first.
 - **Reading time:** add about **2 s** to a slide with a caption or name tag, but a captioned photo should total only about **4–5 s**. Adding reading time to an already long base made one slide stay 7 s.
 - **Wow sequences** (a sunset) can get about **+1 s** on the photos I pick.
