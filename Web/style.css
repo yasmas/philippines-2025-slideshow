@@ -192,6 +192,7 @@ button:focus-visible{outline:2px solid var(--mango);outline-offset:3px}
 .pass-body{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2cqh 4cqw;align-content:center}
 .pass-body h3{margin:0 0 .5cqh;font:700 clamp(10px,1.1cqw,14px)/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--coral-deep)}
 .pass-body p{margin:0;font:italic 700 clamp(18px,2.4cqw,34px)/1.2 var(--display);color:var(--ink)}
+.pass-body p.small{margin-top:.4em;font-size:clamp(12px,1.6cqw,23px)}
 .pass-body section.music{grid-column:1/-1;padding-top:1.4cqh;border-top:1px dashed #b9a57c}
 .pass-body section.music p{display:inline;font:500 clamp(11px,1.15cqw,16px)/1.6 var(--sans);font-style:normal;color:#3b5657}
 .pass-body section.music p:not(:last-child):after{content:"  ·  ";color:var(--coral)}

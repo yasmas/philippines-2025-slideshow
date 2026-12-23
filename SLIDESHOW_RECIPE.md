@@ -7,7 +7,7 @@ Build a polished web slideshow from my photos and videos. First ask me the quest
 1. **Source and occasion:** Which folder holds the photos and videos? Is it on removable media? If so, ingest it once into local masters in `Source/` (gitignored) and never rely on the drive again. What is the trip or event name, the places and route, and the tone? Do I want an opening card, a route map, chapter/place titles, captions, or a closing card? Any colors or visual motifs?
 2. **Credits:** Who should be credited or thanked on a credits slide before the closing card (fellow travelers, guides, hosts, the tour company)? Which people should get name tags on their photos?
 3. **Music:** Ask for links to the exact recordings. Ask which songs are **must-haves** and which are options. **Do not suggest tracks unless I ask.** When I do ask, list candidates with links, and download only the ones I pick. Once I send them, ask for the order, start timestamps, maximum play time, crossfades, and which video clips' own sound should win over the music. Check that my tracks cover the whole show, and ask for more if they don't. If the show will be public, remind me that the music must be OK to share.
-4. **Pace:** Ask for the target running time. Remind me of the defaults in **Timing** below (2.8 s for 2★, 3.2 s for 3★, 4 s for 4★). Show an estimated runtime before building.
+4. **Pace:** Ask for the target running time. Remind me of the defaults in **Timing** below (2.8 s for 2★, 3.2 s for 3★, 4.5 s for 4★). Show an estimated runtime before building.
 5. **Viewing and sharing:** Where will it play (Mac, iPad, iPhone, Android, TV), and how: a public web link (GitHub Pages), an offline copy, or both?
 
 After the first build, as a separate step: give me a **video review table**, one row per clip with its duration and a link to the file. I mark each clip: drop, Full show only, both shows, trim (from start/end), or "its sound matters".
@@ -54,14 +54,16 @@ After the first build, as a separate step: give me a **video review table**, one
 
 ## Timing
 
-- **Base:** **2.8 s for 2★, 3.2 s for 3★, 4 s for 4★**, 5.5 s for 5★ and for slides that open a chapter, 6 s or more for panoramas.
-- **Quick series:** photos of the same subject shot moments apart get **1.8 s** each.
-- **Exception in this show (Philippines):** the show is very long (~24 min), so it deliberately keeps quicker times: **2.8 s for 2★, 3.0 s for 3★, 4.5 s for 4★** heroes, 1.8 s for quick series. Don't switch it to the defaults above.
+- **Base:** **2.8 s for 2★, 3.2 s for 3★, 4.5 s for 4★**, 5.5 s for 5★ and for slides that open a chapter, 6 s or more for panoramas.
+- **No guessed quick series:** never shorten photos because they look like a series (shot moments apart, same subject). Every photo gets its full base time **unless I name the slides to shorten** (then about **1.8 s** each, like a flip-book). Guessing by capture time was wrong too often in the Philippines show: different subjects, landscapes and sunsets got cut to 1.8 s and the show felt rushed.
+- **4★ and 5★ photos always get their full time,** even inside a series I asked to shorten.
+- **Exception in this show (Philippines):** the show is very long (~25 min), so it keeps **3.0 s for 3★**, and it still has the automatic quick series (1.8 s) it was built with, turned off for the El Nido sunset, Sabang (except the basketball flip-book), the Boracay landscapes and slides 80–90. Don't switch it to the defaults above.
 - **If the show gets very long,** shrink these base times rather than dropping photos, and ask me first.
-- **Reading time:** add about **2 s** to a slide with a caption or name tag, but a captioned photo should total only about **4–5 s**. Adding reading time to an already long base made one slide stay 7 s.
+- **Reading time:** add **2 s** to a slide with a caption or name tag, **once**: no extra minimum for long captions on top of that (that made slides stay 7 s). A caption I say needs no extra time gets none. A video's caption adds no time.
 - **Wow sequences** (a sunset) can get about **+1 s** on the photos I pick.
 - **My overrides are exact:** when I set a slide's duration, use exactly that number, not "at least".
 - **Opening card and route map:** about 5 s each.
+- **After any timing change, rerun the music check.** If a song now runs out before the next one starts, let the previous song play a little longer (start the next song a slide or two later) rather than stretching a clip past its chosen ending.
 
 ## Media budget — hard rules
 

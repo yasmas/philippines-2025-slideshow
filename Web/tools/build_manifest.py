@@ -55,7 +55,7 @@ timeline.VIDEO_AFTER_MANUAL.update({
 
 # Near-duplicates and weaker frames. Ratings still filter the Quick show.
 OMIT = set("""
-DSCF7475 PC000345 IMG_7800
+DSCF7475 PC000345 IMG_7800 IMG_3339
 IMG_3048_v IMG_2807 DSCF6308 DSCF6522 DSCF6624 DSCF6824
 DSCF6861 DSCF6973 IMG_3238 DSCF7049 DSCF7071 DSCF7175 IMG_3260 DSCF7232 DSCF7261 DSCF7263
 DSCF7295 DSCF7423 DSCF7516 DSCF7540 DSCF7720 DSCF7874
@@ -66,7 +66,7 @@ DSCF7897 DSCF7924 DSCF7935 DSCF8041 DSCF8212
 QUICK_TOO = set("""
 PC000381 DSCF8021
 IMG_2737 IMG_2780 IMG_2841 IMG_2870 IMG_2872 IMG_3141 IMG_3157 IMG_3252 IMG_3253 IMG_3271 IMG_3303
-IMG_3287 IMG_3339 IMG_3355 IMG_3439 IMG_3459 IMG_3515 IMG_3557 IMG_3593 IMG_3646
+IMG_3287 IMG_3355 IMG_3439 IMG_3459 IMG_3515 IMG_3557 IMG_3593 IMG_3646
 """.split()) | set("""
 DSCF6271 DSCF6303 DSCF6341 DSCF6471 DSCF6487 DSCF6495 DSCF6551
 DSCF6620 DSCF6622 DSCF6652 DSCF6761 IMG_3048
@@ -123,7 +123,8 @@ CAPTIONS = {
     "IMG_7768": "Kayaking the Big Lagoon, Miniloc Island",
     "WA_party": "Ronit and Yossi Anniversary 27 years",
     "IMG_7355": "Lighting the Hanukkah candles at the Chabad House, Boracay 🕎",
-    "IMG_7359": "Hanukkah at the Chabad House, Boracay",
+    "PC000318": "The crappy bike I rented for ₱100 🛵",
+    "DSCF8164": "Philippine Parliament",
     "IMG_8062": "Back in Manila — Happy New Year 2026 🎆",
     "DSCF8209": "Every village has a hoop — basketball is the national passion 🏀",
     "DSCF8261": "The carabao, the Philippines' working water buffalo",
@@ -132,9 +133,10 @@ CAPTIONS = {
 SIDE_ART_VERTICALS = 3
 
 # Closing credits, shown before the final card; the music list is added by the player.
+# A credit line is a name, or {"text": ..., "small": True} for a smaller line.
 CREDITS = [
     ("The Travelers", ["Ronit & Yossi Maish"]),
-    ("With", ["Gilad & Ivy Shamay"]),
+    ("With", ["Gilad & Ivy Shamay", {"text": "Ashley, Angelo, Caryl & Edward", "small": True}]),
 ]
 
 # People named on their own photo (a small tag inside the picture).
@@ -144,8 +146,9 @@ FLYERS: dict[str, str] = {}
 # Photos that stay still (a quick action series reads like a flip-book).
 MOTION_OVERRIDE: dict[str, dict] = {stem: {"mode": "hold"} for stem in ("DSCF8213", "DSCF8217", "DSCF8232", "DSCF8235")}
 HOLD: dict[str, float] = {
-    "DSCF8209": 4.0,   # basketball caption: readable, then on with the action
-    "DSCF7464": 4.0,   # sunset: was 3.0 inside its run, plus the requested second
+    "DSCF8209": 2.8,   # basketball caption: the 2★ default, no extra reading time
+    "DSCF7947": 7.0,   # macaques at the river entrance: an exceptional photo
+    "DSCF8164": 2.8,   # "Philippine Parliament": a short joke, no extra reading time
 }
 # Owner's extra seconds on top of the computed time (captioned or not).
 EXTRA: dict[str, float] = {stem: 1.0 for stem in (  # the El Nido sunset, a beat longer
@@ -154,10 +157,23 @@ READ_TIME = 2.0  # added to every captioned or name-tagged photo without its own
 
 # Runs of the same subject move faster: a photo shot within RUN_GAP seconds of
 # the previous kept photo (same chapter) holds RUN_HOLD instead of the base.
+# 4★ and 5★ photos never take the run treatment: they always get their full time.
 RUN_GAP = 90
-RUN_HOLD, RUN_HOLD_HERO = 1.8, 3.0
+RUN_HOLD = 1.8
 # Breaks a run even inside the gap (a new subject).
-RUN_BREAK: set[str] = set()
+RUN_BREAK: set[str] = {"DSCF7870"}  # 51 s after DSCF7855, but a different subject
+# Never shortened as a run: each keeps its full time (the El Nido sunset, 26 Dec;
+# the Boracay landscapes).
+NO_RUN = set("""
+DSCF7395 DSCF7398 DSCF7404 DSCF7407 DSCF7409 DSCF7412 DSCF7419 DSCF7427 DSCF7434
+DSCF7452 DSCF7454 DSCF7459 DSCF7464 DSCF7466 DSCF7472 DSCF7474 DSCF7463
+""".split()) | set("""
+DSCF6575 DSCF6720 DSCF6734 DSCF6746 DSCF6761 DSCF6772 DSCF6783 DSCF6789
+DSCF6742 IMG_7429
+""".split())  # Boracay landscapes and sails, and the whole sunset stretch (slides 80-90)
+# Chapters with no runs at all, except the flip-book series listed in RUN_KEEP.
+NO_RUN_PLACES = {"sabang"}
+RUN_KEEP = {"DSCF8213", "DSCF8217", "DSCF8232", "DSCF8235"}  # the basketball flip-book
 # Joins a photo to the run before it even beyond the gap (the same subject).
 RUN_JOIN = set("""
 DSCF6310 DSCF6313 DSCF6746 DSCF6761 DSCF6772 DSCF6783 IMG_3029 DSCF6789 DSCF6791
@@ -267,7 +283,7 @@ MUSIC: list[dict] = [
      "at": "DSCF7289", "name": "08-love-story"},
     # Only the surreal sunset at Las Cabañas: a few seconds before the voice (0:48), through the peak.
     {"id": "6Itk4wnhuvQ", "clip": (42, 122), "fadeIn": 2, "title": "Once Upon a Time in the West",
-     "artist": "Benedetta Caretta & Marc André", "at": "DSCF7395", "name": "09-once-upon-a-time-in-the-west"},
+     "artist": "Benedetta Caretta & Marc André", "at": "DSCF7404", "name": "09-once-upon-a-time-in-the-west"},
     # Dinner and island hopping on Bacuit Bay: Malèna from the medley (12:41).
     {"id": "xWIjxNdyiTI", "clip": (760.5, 958), "fadeIn": 1, "title": "Malèna", "artist": "HAUSER & Benedetta Caretta",
      "at": "IMG_7615", "name": "10-malena"},
@@ -295,8 +311,8 @@ MUSIC: list[dict] = [
 def photo_duration(item: dict, *, titled: bool, in_run: bool) -> float:
     ratio = item["w"] / item["h"]
     hero = item["rating"] >= 4
-    if in_run and not titled:
-        return RUN_HOLD_HERO if hero else RUN_HOLD
+    if in_run and not titled and not hero:
+        return RUN_HOLD
     base = 5.5 if item["rating"] >= 5 else 4.5 if hero else 3.0 if item["rating"] >= 3 else 2.8
     if ratio >= 2.2:
         base = max(base, 6.0)  # panoramas need time to pan
@@ -425,12 +441,12 @@ def main() -> None:
             pending_title = None
         if slide["kind"] == "photo":
             gap = seconds(x["date"]) - last_photo[0] if last_photo and last_photo[1] == chapter_no else None
-            in_run = stem not in RUN_BREAK and (stem in RUN_JOIN or (gap is not None and 0 <= gap <= RUN_GAP))
+            no_run_place = chapters[-1].get("place") in NO_RUN_PLACES and stem not in RUN_KEEP
+            in_run = (slide["rating"] < 4 and stem not in RUN_BREAK and stem not in NO_RUN and not no_run_place
+                      and (stem in RUN_JOIN or (gap is not None and 0 <= gap <= RUN_GAP)))
             if in_run:
                 slide["run"] = True
             slide["duration"] = photo_duration(x | {"rating": slide["rating"]}, titled="stamp" in slide, in_run=in_run)
-            if slide["caption"] and len(slide["caption"]) > 45:
-                slide["duration"] = max(slide["duration"], 5.0)  # time to read a long caption
             slide["duration"] = HOLD.get(stem, slide["duration"])  # an owner-set hold is exact
             if stem not in HOLD and not slide["caption"]:
                 slide["duration"] = round(slide["duration"] + EXTRA.get(stem, 0), 2)

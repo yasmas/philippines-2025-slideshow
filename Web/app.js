@@ -71,7 +71,13 @@
         section.className = heading === 'Music' ? 'music' : '';
         const h = document.createElement('h3'); h.textContent = heading;
         section.append(h);
-        for (const name of names) { const p = document.createElement('p'); p.textContent = name; section.append(p); }
+        for (const name of names) {
+          const p = document.createElement('p');
+          const plain = typeof name === 'string';
+          p.textContent = plain ? name : name.text;
+          if (!plain && name.small) p.className = 'small';
+          section.append(p);
+        }
         body.append(section);
       }
     } else {
